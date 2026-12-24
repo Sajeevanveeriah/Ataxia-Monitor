@@ -7,7 +7,7 @@ name = "vw-mtc1-simulation"
 version = "0.1.0"
 description = "Waveform analysis and LTspice tooling for the VW-MTC1 controller"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2,<3", "matplotlib>=3.9,<4"]
+dependencies = ["numpy>=2,<3", "matplotlib>=3.9,<4", "pillow @ https://codeload.github.com/python-pillow/Pillow/tar.gz/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08#sha256=df52016021bf423b62e56a09d5feb303d3ff429c320df4b2dbe7dff6bff25e05"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10", "pytest-cov>=6,<8", "build>=1.2,<2"]
