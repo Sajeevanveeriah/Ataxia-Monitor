@@ -20,23 +20,29 @@ The board has not been physically built or measured. Saved simulation and CAD re
 
 Use Python 3.12 or newer. The development dependency set is pinned in `requirements-dev.txt`. NumPy 2 or newer is required because the analysis uses `numpy.trapezoid`.
 
+Matplotlib uses Pillow to render plots. The [ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) affects all stable releases through 13.0.0. The simulator temporarily builds the [upstream fix](https://github.com/python-pillow/Pillow/pull/10641) from a checksum-verified source archive. This is a development snapshot, not a stable release.
+
+Windows x64 needs Visual Studio Build Tools with Desktop development with C++ and CMake on PATH. The installer compiles zlib and libjpeg-turbo from pinned source in a temporary directory and installs the Python packages into the active environment.
+
 Windows PowerShell:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pip install --no-build-isolation -e .
+.\.venv\Scripts\python.exe scripts/install_windows.py
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps -e .
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m build --no-isolation
 .\.venv\Scripts\python.exe scripts/check_project.py
 ```
 
-Linux/macOS:
+Linux/macOS: install a C++ compiler and the Python, JPEG and zlib development headers first. For example, on Ubuntu use `build-essential python3-dev libjpeg-dev zlib1g-dev`.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/python -m pip install --no-build-isolation -e .
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+.venv/bin/python -m pip check
 .venv/bin/python -m pytest -q
 .venv/bin/python -m build --no-isolation
 .venv/bin/python scripts/check_project.py

@@ -2,6 +2,10 @@
 
 Develop the VW-MTC1 controller design, its circuit simulations and the Android monitoring prototype.
 
+## 24 December 2026 | Plotting dependency
+
+The developer lock and package metadata both pin Pillow to the upstream fix for GHSA-rr9w-vmjp-9cg9 (commit f1d7ae1, 13.1.0.dev0). Use the Windows x64 installer in the README or provide JPEG and zlib headers on Linux. Once a patched stable release is available, replace both source references with that release and retire the Windows source build. On Windows x64 with Python 3.12, the wheel and source distribution built, pip check passed, all 95 tests passed and the generation check completed. No circuit model or phone code changed.
+
 ## Work at 5 November 2026
 
 Source baseline: [main at ce628529](https://github.com/Sajeevanveeriah/Ataxia-Monitor/commit/ce62852988d1d803c604cf0e2de925d06d543058). Use the linked revision to distinguish these changes from later work.
